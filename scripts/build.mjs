@@ -185,7 +185,6 @@ async function main() {
   fs.rmSync(dist, { recursive: true, force: true })
   ensureDir(dist)
   ensureDir(path.join(dist, 'api', 'books'))
-  ensureDir(path.join(dist, 'downloads'))
 
   for (const file of ['CNAME', '.nojekyll', 'resources.json']) copyFileToDist(file)
   const imageMapping = await prepareMediaIntoDist()
@@ -214,7 +213,6 @@ async function main() {
     fs.writeFileSync(path.join(dist, 'api', 'books', `${book.id}.json`), JSON.stringify(book, null, 2) + '\n', 'utf8')
     libraryBundle.push(book)
 
-    const sections = [`《${book.title}》`, `作者：${book.author}`, '']
     for (const chapter of book.chapters) {
       const chapterFile = path.join(contentRoot, book.id, `${chapter.slug}.md`)
       if (!fs.existsSync(chapterFile)) throw new Error(`missing chapter file: ${book.id}/${chapter.slug}.md`)
@@ -223,8 +221,6 @@ async function main() {
       const distChapter = path.join(dist, 'content', 'books', book.id, `${chapter.slug}.md`)
       ensureDir(path.dirname(distChapter))
       fs.writeFileSync(distChapter, source, 'utf8')
-      const heading = chapter.label ? `${chapter.label} ${chapter.title}` : chapter.title
-      sections.push(`\n\n========================================\n${heading}\n========================================\n\n${source.trim()}`)
 
       const base = {
         bookId: book.id,
@@ -245,8 +241,6 @@ async function main() {
       fullIndex.push({ ...base, content: markdownToText(source), comments: [] })
       liteIndex.push(base)
     }
-    ensureDir(path.join(dist, 'downloads'))
-    fs.writeFileSync(path.join(dist, 'downloads', `${book.id}.txt`), sections.join('\n'), 'utf8')
   }
 
   const summaries = books.map((book) => ({
