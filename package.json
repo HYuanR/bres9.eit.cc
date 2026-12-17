@@ -1,0 +1,12 @@
+{
+  "name": "bres-eit-cc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}

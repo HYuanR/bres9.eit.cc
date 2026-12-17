@@ -1,0 +1,92 @@
+{
+  "site": {
+    "name": "书站",
+    "url": "https://book.eit.cc",
+    "lang": "zh-CN",
+    "locale": "zh_CN",
+    "description": "书站，在线阅读经典书籍。",
+    "launchedAt": "2010-07-13T02:30:01Z",
+    "copyright": "© 2010 - 2026 book.eit.cc",
+    "updatedAt": "2026-12-17"
+  },
+  "theme": {
+    "light": "#fbfaf6",
+    "dark": "#0f1211"
+  },
+  "assets": {
+    "version": "2026-12-16-15",
+    "favicon": "/assets/images/favicon.webp",
+    "stylesheets": [
+      "/assets/css/style.css"
+    ],
+    "scripts": []
+  },
+  "navigation": [
+    {
+      "label": "全部书籍",
+      "to": "/"
+    },
+    {
+      "label": "分类",
+      "to": "/categories/"
+    },
+    {
+      "label": "标签",
+      "to": "/tags/"
+    },
+    {
+      "label": "搜索",
+      "to": "/search/"
+    }
+  ],
+  "footerNavigation": [
+    {
+      "title": "站点",
+      "links": [
+        {
+          "label": "关于站点",
+          "to": "/about/"
+        },
+        {
+          "label": "网站地图",
+          "to": "/sitemap.xml"
+        }
+      ]
+    },
+    {
+      "title": "支持",
+      "links": [
+        {
+          "label": "反馈建议",
+          "to": "/feedback/"
+        },
+        {
+          "label": "侵权投诉",
+          "to": "/infringement/"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "email": "imphrt@outlook.com"
+  },
+  "sync": {
+    "enabled": false,
+    "endpoint": "",
+    "autoSync": true,
+    "batchSize": 100
+  },
+  "pages": {
+    "library": {
+      "title": "书库",
+      "heading": "书库",
+      "description": "书站书库，在线阅读经典书籍。",
+      "searchPlaceholder": "搜索书名、作者或标签",
+      "empty": "没有找到匹配的书籍。"
+    },
+    "book": {
+      "chaptersTitle": "章节目录",
+      "startReading": "开始阅读"
+    }
+  }
+}
